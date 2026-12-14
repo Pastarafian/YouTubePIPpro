@@ -1,0 +1,70 @@
+{
+  "manifest_version": 2,
+  "name": "YouTube PiP Pro",
+  "version": "3.1.0",
+  "description": "YouTube Picture-in-Picture player with full YouTube-style playback controls and local conversational video discovery assistant.",
+  "author": "Pastarafian",
+  "homepage_url": "https://github.com/Pastarafian/YouTubePIPpro",
+  "icons": {
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png"
+  },
+  "permissions": [
+    "activeTab",
+    "storage",
+    "*://*.youtube.com/*",
+    "*://youtu.be/*"
+  ],
+  "browser_action": {
+    "default_icon": {
+      "48": "icons/icon-48.png",
+      "96": "icons/icon-96.png"
+    },
+    "default_title": "YouTube PiP Pro \u2014 Assistant & Controls"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://youtu.be/*"
+      ],
+      "js": [
+        "content/content.js"
+      ],
+      "css": [
+        "content/content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "scripts": [
+      "background/background.js"
+    ]
+  },
+  "commands": {
+    "toggle-pip": {
+      "suggested_key": {
+        "default": "Alt+P"
+      },
+      "description": "Toggle Picture-in-Picture mode"
+    },
+    "toggle-assistant": {
+      "suggested_key": {
+        "default": "Alt+A"
+      },
+      "description": "Toggle AI Assistant"
+    }
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "youtube-pip-pro@pastarafian.org",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  }
+}

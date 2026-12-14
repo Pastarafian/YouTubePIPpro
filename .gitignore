@@ -1,0 +1,14 @@
+# Signed Extension & Store Upload Artifacts (NEVER COMMIT)
+.*uuid*
+web-ext-artifacts/
+*.xpi
+*.zip
+*.pem
+*.key
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/

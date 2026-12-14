@@ -1,0 +1,394 @@
+/* ═══════════════════════════════════════════════════════════════
+   YouTube PiP Pro v2 — Content CSS
+   YouTube native design language: Roboto, #ff0000, #0f0f0f
+   ═══════════════════════════════════════════════════════════════ */
+:root {
+  --yt-bg: #0f0f0f;
+  --yt-bg2: #272727;
+  --yt-bg3: #3e3e3e;
+  --yt-surface: #212121;
+  --yt-red: #ff0000;
+  --yt-text: #f1f1f1;
+  --yt-text2: #aaaaaa;
+  --yt-text3: #717171;
+  --yt-blue: #3ea6ff;
+  --yt-border: rgba(255,255,255,0.1);
+  --yt-font: 'Roboto','Arial',sans-serif;
+}
+
+/* ═══ PiP BUTTON IN YOUTUBE CONTROL BAR ═══ */
+#ytpip-pip-btn {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  opacity: 0.9;
+}
+#ytpip-pip-btn:hover { opacity: 1; }
+.ytpip-bar-icon {
+  width: 24px;
+  height: 24px;
+  fill: #fff;
+  pointer-events: none;
+}
+
+/* ═══ DISCORD STREAM BUTTON IN YOUTUBE CONTROL BAR ═══ */
+#ytpip-discord-btn {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  opacity: 0.9;
+}
+#ytpip-discord-btn:hover { opacity: 1; }
+
+/* ═══ AI ASSISTANT SIDEBAR ═══ */
+.ytpip-assistant {
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  z-index: 2147483647 !important;
+  width: 380px;
+  height: 100vh !important;
+  background: var(--yt-bg);
+  border-left: 1px solid var(--yt-border);
+  font-family: var(--yt-font);
+  color: var(--yt-text);
+  display: flex !important;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: -8px 0 32px rgba(0,0,0,0.5);
+}
+.ytpip-assistant.ytpip-ast-visible {
+  transform: translateX(0) !important;
+}
+
+/* ─── Header ─── */
+.ytpip-ast-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--yt-border);
+  flex-shrink: 0;
+}
+.ytpip-ast-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ytpip-ast-logo {
+  width: 22px; height: 22px;
+  fill: var(--yt-red);
+}
+.ytpip-ast-title {
+  font-size: 16px;
+  font-weight: 700;
+}
+.ytpip-ast-close {
+  width: 32px; height: 32px;
+  border: none; border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0;
+  transition: background 0.2s;
+}
+.ytpip-ast-close:hover { background: var(--yt-bg3); }
+.ytpip-ast-close svg { width: 18px; height: 18px; fill: var(--yt-text2); }
+
+/* ─── Context tabs ─── */
+.ytpip-ast-context {
+  display: flex;
+  gap: 6px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--yt-border);
+  flex-shrink: 0;
+  overflow-x: auto;
+}
+.ytpip-ast-ctx-chip {
+  font-family: var(--yt-font);
+  font-size: 12px; font-weight: 500;
+  color: var(--yt-text);
+  background: var(--yt-bg2);
+  border: none; border-radius: 18px;
+  padding: 6px 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+.ytpip-ast-ctx-chip:hover { background: var(--yt-bg3); }
+.ytpip-ast-ctx-chip.ytpip-ast-ctx-active {
+  background: var(--yt-text);
+  color: var(--yt-bg);
+}
+
+/* ─── Messages area ─── */
+.ytpip-ast-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.ytpip-ast-messages::-webkit-scrollbar { width: 6px; }
+.ytpip-ast-messages::-webkit-scrollbar-track { background: transparent; }
+.ytpip-ast-messages::-webkit-scrollbar-thumb { background: var(--yt-bg3); border-radius: 3px; }
+
+/* ─── Message bubbles ─── */
+.ytpip-ast-msg {
+  max-width: 95%;
+  font-size: 14px;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+.ytpip-ast-msg-user {
+  align-self: flex-end;
+  background: #263850;
+  color: #dce8f5;
+  padding: 10px 14px;
+  border-radius: 16px 16px 4px 16px;
+}
+.ytpip-ast-msg-ai {
+  align-self: flex-start;
+  background: var(--yt-bg2);
+  padding: 12px 14px;
+  border-radius: 16px 16px 16px 4px;
+}
+.ytpip-ast-msg-label {
+  font-size: 11px; font-weight: 600;
+  color: var(--yt-red);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ─── Quick chips ─── */
+.ytpip-ast-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.ytpip-ast-chip {
+  font-family: var(--yt-font);
+  font-size: 12px;
+  color: var(--yt-text);
+  background: var(--yt-surface);
+  border: 1px solid var(--yt-border);
+  border-radius: 18px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+.ytpip-ast-chip:hover {
+  background: var(--yt-bg3);
+  border-color: rgba(255,255,255,0.2);
+}
+
+/* ─── Video cards ─── */
+.ytpip-ast-card {
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  background: var(--yt-surface);
+  border-radius: 10px;
+  margin-top: 8px;
+  transition: background 0.2s;
+}
+.ytpip-ast-card:hover { background: var(--yt-bg3); }
+.ytpip-ast-card-thumb {
+  width: 120px;
+  height: 68px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--yt-bg3);
+}
+.ytpip-ast-card-info {
+  flex: 1; min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.ytpip-ast-card-title {
+  font-size: 13px; font-weight: 500;
+  color: var(--yt-text);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.3;
+}
+.ytpip-ast-card-channel {
+  font-size: 12px;
+  color: var(--yt-text2);
+  margin-top: 2px;
+}
+.ytpip-ast-card-meta {
+  font-size: 11px;
+  color: var(--yt-text3);
+}
+.ytpip-ast-card-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+}
+.ytpip-ast-card-action {
+  font-family: var(--yt-font);
+  font-size: 11px; font-weight: 500;
+  color: var(--yt-bg);
+  background: var(--yt-text);
+  border: none;
+  border-radius: 14px;
+  padding: 4px 12px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.ytpip-ast-card-action:hover { opacity: 0.85; }
+.ytpip-ast-card-action-sec {
+  color: var(--yt-text);
+  background: rgba(255,255,255,0.1);
+}
+.ytpip-ast-card-action-sec:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+/* ─── Subscription items ─── */
+.ytpip-ast-sub-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+}
+.ytpip-ast-sub-avatar {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+.ytpip-ast-sub-name {
+  flex: 1;
+  font-size: 13px;
+  color: var(--yt-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ytpip-ast-sub-link {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--yt-blue);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.ytpip-ast-sub-link:hover { text-decoration: underline; }
+
+/* ─── History items ─── */
+.ytpip-ast-history-item {
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.ytpip-ast-history-title a {
+  font-size: 13px;
+  color: var(--yt-text);
+  text-decoration: none;
+}
+.ytpip-ast-history-title a:hover { color: var(--yt-blue); }
+.ytpip-ast-history-meta {
+  font-size: 11px;
+  color: var(--yt-text3);
+  margin-top: 2px;
+}
+
+/* ─── Input area ─── */
+.ytpip-ast-input-area {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--yt-border);
+  flex-shrink: 0;
+  background: var(--yt-bg);
+}
+.ytpip-ast-input {
+  flex: 1;
+  background: var(--yt-bg2);
+  border: 1px solid var(--yt-border);
+  border-radius: 20px;
+  padding: 10px 16px;
+  font-family: var(--yt-font);
+  font-size: 14px;
+  color: var(--yt-text);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.ytpip-ast-input::placeholder { color: var(--yt-text3); }
+.ytpip-ast-input:focus { border-color: var(--yt-blue); }
+.ytpip-ast-send {
+  width: 38px; height: 38px;
+  border: none; border-radius: 50%;
+  background: var(--yt-bg2);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; padding: 0;
+  transition: background 0.2s;
+}
+.ytpip-ast-send svg { width: 18px; height: 18px; fill: var(--yt-blue); }
+.ytpip-ast-send:hover { background: rgba(62,166,255,0.15); }
+
+/* ─── Typing dots ─── */
+.ytpip-ast-dots {
+  display: flex;
+  gap: 4px;
+  padding: 4px 0;
+}
+.ytpip-ast-dot {
+  width: 7px; height: 7px;
+  background: var(--yt-text3);
+  border-radius: 50%;
+  animation: ytpip-bounce 1.4s infinite ease-in-out;
+}
+.ytpip-ast-dot:nth-child(2) { animation-delay: 0.16s; }
+.ytpip-ast-dot:nth-child(3) { animation-delay: 0.32s; }
+@keyframes ytpip-bounce {
+  0%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-6px); }
+}
+
+/* ─── Discord stream window notification ─── */
+.ytpip-discord-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #5865F2;
+  color: #fff;
+  font-family: var(--yt-font);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 12px 24px;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  z-index: 2147483647;
+  opacity: 0;
+  transition: all 0.3s ease;
+  pointer-events: none;
+}
+.ytpip-discord-toast.ytpip-toast-show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ─── Accessibility ─── */
+.ytpip-ast-close:focus-visible,
+.ytpip-ast-send:focus-visible,
+.ytpip-ast-chip:focus-visible,
+.ytpip-ast-card-action:focus-visible {
+  outline: 2px solid var(--yt-blue);
+  outline-offset: 2px;
+}
+
+
+
